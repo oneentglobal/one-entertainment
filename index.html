@@ -531,34 +531,39 @@ transition: opacity 0.8s ease, transform 0.8s ease;
 </footer>
   <script>
 const revealItems = document.querySelectorAll(
-  'section, .card, .team-card, .artist-showcase-card, footer'
+  'section, .card, .team-card, .artist-showcase-card, footer, #training .wrap > img'
 );
+
+const revealStyle = document.createElement('style');
+
+revealStyle.textContent = `
+  .scroll-reveal {
+    opacity: 0 !important;
+    animation: none !important;
+    transform: translateY(35px) scale(0.98);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .scroll-reveal.visible {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+`;
+
+document.head.appendChild(revealStyle);
 
 revealItems.forEach((item, index) => {
   item.classList.add('scroll-reveal');
-  item.style.transitionDelay = (index % 4) * 0.12 + 's';
+  item.style.transitionDelay = `${(index % 5) * 0.12}s`;
 });
-
-const revealStyle = document.createElement('style');
-revealStyle.textContent = `
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-.scroll-reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-`;
-document.head.appendChild(revealStyle);
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
