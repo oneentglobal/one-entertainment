@@ -387,5 +387,47 @@ nav a:hover {
     <p>© ON:E Entertainment. All rights reserved.</p>
   </div>
 </footer>
+  <script>
+const revealItems = document.querySelectorAll(
+  'section, .card, .team-card, .artist-showcase-card, footer'
+);
+
+revealItems.forEach((item, index) => {
+  item.classList.add('scroll-reveal');
+  item.style.transitionDelay = (index % 4) * 0.12 + 's';
+});
+
+const revealStyle = document.createElement('style');
+revealStyle.textContent = `
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+`;
+document.head.appendChild(revealStyle);
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealItems.forEach(item => observer.observe(item));
+  </script>
 </body>
 </html>
