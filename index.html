@@ -167,15 +167,124 @@ nav a:hover {
   </div>
 </section>
 
+
 <section id="artists">
   <div class="wrap">
-    <div class="section-head"><div class="kicker">Our Artists</div><h2>Meet Our Artists</h2><p class="lead">Two groups, two distinct beginnings, united under ON:E Entertainment.</p></div>
-    <div class="grid">
-      <article class="card artist"><div><div class="artist-no">ARTIST 001</div><div class="artist-name">BLACKVEIL</div><div class="meta">7-Member Global Girl Group</div><p>Formed through a dedicated audition process, with members selected for their talent.</p></div><a class="text-link" href="https://www.instagram.com/blackveil._official/" target="_blank" rel="noopener">Official Instagram ↗</a></article>
-      <article class="card artist"><div><div class="artist-no">ARTIST 002</div><div class="artist-name">MAEIM</div><div class="meta">6-Member Girl Group</div><p>ON:E Entertainment's first girl group, formed through the Next Gen Idols journey.</p></div><a class="text-link" href="https://www.instagram.com/maeim.official/" target="_blank" rel="noopener">Official Instagram ↗</a></article>
+    <div class="section-head">
+      <div class="kicker">OUR ARTISTS</div>
+      <h2>Meet Our Artists</h2>
+      <p class="lead">Different beginnings. Two groups. One stage.</p>
+    </div>
+
+    <style>
+      @keyframes artistReveal {
+        from { opacity: 0; transform: translateY(28px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .artist-showcase {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 28px;
+      }
+      .artist-showcase-card {
+        background: #111118;
+        border: 1px solid rgba(210,190,230,.2);
+        border-radius: 14px;
+        padding: 18px;
+        overflow: hidden;
+        animation: artistReveal 1s ease both;
+        transition: transform .35s ease, border-color .35s ease;
+      }
+      .artist-showcase-card:nth-child(2) {
+        animation-delay: .25s;
+      }
+      .artist-showcase-card:hover {
+        transform: translateY(-7px);
+        border-color: #b9a0d8;
+      }
+      .artist-showcase-card img {
+        width: 100%;
+        display: block;
+        object-fit: cover;
+        border-radius: 9px;
+        margin: 12px 0;
+      }
+      .artist-showcase-card .group-photo {
+        height: 230px;
+      }
+      .artist-showcase-card .album-cover {
+        height: 260px;
+        object-fit: contain;
+        background: #08080c;
+      }
+      .artist-showcase-card h3 {
+        letter-spacing: 3px;
+        margin: 10px 0;
+      }
+      .artist-showcase-card p {
+        line-height: 1.7;
+        color: #c5c0cc;
+      }
+      .album-label {
+        color: #c4a9e5;
+        letter-spacing: 2px;
+        font-size: 11px;
+        margin-top: 18px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .artist-showcase-card {
+          animation: none;
+          transition: none;
+        }
+      }
+    </style>
+
+    <div class="artist-showcase">
+
+      <article class="artist-showcase-card">
+        <div class="kicker">ARTIST 001 · GLOBAL GIRL GROUP</div>
+        <h3>BLACKVEIL</h3>
+        <p>Seven members. One beginning. A powerful girl group formed through ON:E Entertainment's independent global audition process.</p>
+
+        <img class="group-photo"
+        src="80f0df872f8e4695c7cea6410e998b1d.jpg"
+        alt="BLACKVEIL seven-member group silhouette">
+
+        <div class="album-label">1ST MINI ALBUM</div>
+        <img class="album-cover"
+        src="file_000000005c508211928d49eda548e108.webp"
+        alt="BIRTH OF SEVEN album cover">
+
+        <h3>BIRTH OF SEVEN</h3>
+        <p>Seven Souls. One Beginning.</p>
+        <p><strong>Tracks:</strong> 5</p>
+        <p><strong>Debut:</strong> January–February 2027</p>
+      </article>
+
+      <article class="artist-showcase-card">
+        <div class="kicker">ARTIST 002 · PROJECT 001</div>
+        <h3>MAEIM</h3>
+        <p>Six Angels. Six souls. One ascension. A six-member girl group formed through the Next Gen Idols journey.</p>
+
+        <img class="group-photo"
+        src="02f1a2ccdb703ebfc7d6d72c34277d0f.jpg"
+        alt="MAEIM six-member group silhouette">
+
+        <div class="album-label">DEBUT DIGITAL ALBUM</div>
+        <img class="album-cover"
+        src="IMG_20261214_144958_817.jpg"
+        alt="CELESTIAL HALO album cover">
+
+        <h3>CELESTIAL: HALO</h3>
+        <p>Six Souls. One Ascension.</p>
+        <p><strong>Debut song:</strong> HALO</p>
+        <p><strong>Group:</strong> Six members</p>
+      </article>
+
     </div>
   </div>
 </section>
+  
 
 <section id="project">
   <div class="wrap">
