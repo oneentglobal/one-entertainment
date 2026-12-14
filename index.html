@@ -190,9 +190,23 @@ nav a:hover {
         border-radius: 14px;
         padding: 18px;
         overflow: hidden;
-        animation: artistReveal 1s ease both;
-        transition: transform .35s ease, border-color .35s ease;
+        opacity: 0;
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.artist-showcase-card:nth-child(1) {
+  transform: translateX(60px);
+}
+
+.artist-showcase-card:nth-child(2) {
+  transform: translateX(-60px);
+}
+
+.artist-showcase-card.visible {
+  opacity: 1;
+  transform: translateX(0);
       }
+  
       .artist-showcase-card:nth-child(2) {
         animation-delay: .25s;
       }
